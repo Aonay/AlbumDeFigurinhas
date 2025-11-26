@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Meu Álbum - Figurinha Album{% endblock %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="text-white fw-bold" style="text-shadow: 0 2px 4px rgba(0,0,0,0.3);">Meu Álbum de Figurinhas</h1>
+    <p class="text-white-50">Colecione momentos únicos!</p>
+</div>
+
+<div class="row g-4">
+    {% for sticker in stickers %}
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <div class="card card-custom h-100">
+            <img src="{{ sticker.image }}" class="card-img-top" alt="{{ sticker.name }}"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="sticker-placeholder" style="display: none;">
+                <span>Figurinha ainda não obtida</span>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">{{ sticker.name }}</h5>
+                <p class="card-text">Número: <strong>#{{ sticker.number }}</strong></p>
+                <span class="badge bg-primary rounded-pill">Raro</span>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
